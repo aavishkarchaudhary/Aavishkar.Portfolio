@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="apple-touch-startup-image" href="https://www.wepora.com/asset/img/wepora-logo.png">
+    <link rel="icon" type="image/x-icon" href="https://www.wepora.com/asset/img/wepora-logo.png">
+    <meta name="description" content="Learn about Full Stack Development - the complete process of building web applications from frontend to backend."/>
+    <meta name="Keywords" content="full stack development, frontend, backend, web development, database, server, programming">
+    <meta name="author" content="Aavishkar">
+    <meta name="copyright" content="Copyright © 2025 Aavishkar" />
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <title>Full Stack Development | Aavishkar Portfolio</title>
+    
+    <style>
+      :root {
+        --primary: #6c63ff;
+        --secondary: #ff6584;
+        --dark: #121212;
+        --dark-light: #1e1e1e;
+        --light: #f8f9fa;
+        --text: #e4e4e4;
+      }
+      
+      body {
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--dark);
+        color: var(--text);
+        padding-top: 80px;
+      }
+      
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Roboto Mono', monospace;
+        font-weight: 600;
+      }
+      
+      .navbar {
+        background-color: rgba(18, 18, 18, 0.95) !important;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+        padding: 15px 0;
+        transition: all 0.3s ease;
+      }
+      
+      .navbar-brand {
+        font-weight: 700;
+        color: var(--primary) !important;
+      }
+      
+      .nav-link {
+        color: var(--text) !important;
+        font-weight: 500;
+        margin: 0 10px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+      
+      .nav-link:hover, .nav-link.active {
+        color: var(--primary) !important;
+      }
+      
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: var(--primary);
+        transition: width 0.3s ease;
+      }
+      
+      .nav-link:hover::after, .nav-link.active::after {
+        width: 100%;
+      }
+      
+      .btn-primary {
+        background-color: var(--primary);
+        border-color: var(--primary);
+        color: white;
+        transition: all 0.3s ease;
+      }
+      
+      .btn-primary:hover {
+        background-color: #554fd8;
+        border-color: #554fd8;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+      }
+      
+      .btn-outline-primary {
+        color: var(--primary);
+        border-color: var(--primary);
+      }
+      
+      .btn-outline-primary:hover {
+        background-color: var(--primary);
+        color: white;
+      }
+      
+      .hero-section {
+        background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+        border-radius: 15px;
+        padding: 60px 40px;
+        margin: 40px 0;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+      }
+      
+      .tech-card {
+        background-color: var(--dark-light);
+        border-radius: 15px;
+        padding: 30px;
+        height: 100%;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      .tech-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        border-color: var(--primary);
+      }
+      
+      .tech-icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        color: var(--primary);
+      }
+      
+      footer {
+        background-color: var(--dark-light);
+        padding-top: 60px;
+        margin-top: 100px;
+      }
+      
+      .social-icon {
+        font-size: 1.5rem;
+        margin: 0 10px;
+        color: var(--text);
+        transition: all 0.3s ease;
+      }
+      
+      .social-icon:hover {
+        color: var(--primary);
+        transform: translateY(-5px);
+      }
+      
+      .section-title {
+        position: relative;
+        margin-bottom: 50px;
+        display: inline-block;
+      }
+      
+      .section-title::after {
+        content: '';
+        position: absolute;
+        width: 60px;
+        height: 4px;
+        background: var(--primary);
+        bottom: -15px;
+        left: 0;
+        border-radius: 2px;
+      }
+      
+      .top-move {
+        position: fixed;
+        right: 30px;
+        z-index: 100;
+        text-align: center;
+        bottom: 30px;
+        background: var(--primary);
+        padding: 5px;
+        border-radius: 50%;
+        height: 50px;
+        width: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
+      }
+      
+      .top-move:hover {
+        background: #554fd8;
+        transform: translateY(-5px);
+      }
+      
+      .top-move a {
+        color: white;
+        text-decoration: none;
+      }
+      
+      .highlight {
+        color: var(--primary);
+      }
+      
+      .feature-list {
+        list-style-type: none;
+        padding: 0;
+      }
+      
+      .feature-list li {
+        margin-bottom: 15px;
+        padding-left: 30px;
+        position: relative;
+      }
+      
+      .feature-list li:before {
+        content: '▹';
+        position: absolute;
+        left: 0;
+        color: var(--primary);
+      }
+      
+      .fs-layer {
+        background-color: var(--dark-light);
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      .fs-icon {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+      }
+      
+      .timeline {
+        position: relative;
+        padding-left: 3rem;
+        margin: 2rem 0;
+      }
+      
+      .timeline::before {
+        content: '';
+        position: absolute;
+        left: 7px;
+        top: 0;
+        height: 100%;
+        width: 2px;
+        background: var(--primary);
+      }
+      
+      .timeline-item {
+        position: relative;
+        margin-bottom: 2.5rem;
+      }
+      
+      .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -3rem;
+        top: 5px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--primary);
+      }
+      
+      /* Game specific styles */
+      #game-container {
+        max-width: 400px;
+        margin: 0 auto;
+      }
+      
+      #game-feedback {
+        min-height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      pre {
+        color: var(--primary);
+        overflow-x: auto;
+      }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/images/logo.png" alt="Aavishkar Logo" width="50" height="50" class="d-inline-block align-top rounded-circle me-2">
+                ePortfolio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="fullstack.html">Full Stack</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="html.html">HTML</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="css.html">CSS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="js.html">JavaScript</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="bootstrap.html">Bootstrap</a>
+                    </li>
+                </ul>
+                
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">What is <span class="highlight">Full Stack</span> Development?</h1>
+                    <p class="lead mb-4">Full stack development refers to the end-to-end practice of building web applications, encompassing both front-end (client-side) and back-end (server-side) development. A full stack developer has the skills to work on all layers of an application.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="#layers" class="btn btn-primary btn-lg">Explore Layers</a>
+                        <a href="#technologies" class="btn btn-outline-primary btn-lg">View Technologies</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block text-center">
+                    <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Full Stack Development" class="img-fluid rounded-3">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Stack Layers Section -->
+    <section id="layers" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Layers of Full Stack Development</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="fs-layer">
+                        <div class="fs-icon">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <h3>Frontend Development</h3>
+                        <p>The frontend is what users see and interact with. It includes everything that impacts the user experience directly.</p>
+                        <ul class="feature-list">
+                            <li>User Interface (UI) Design</li>
+                            <li>User Experience (UX)</li>
+                            <li>Client-side functionality</li>
+                            <li>Browser compatibility</li>
+                            <li>Responsive design for all devices</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="fs-layer">
+                        <div class="fs-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h3>Backend Development</h3>
+                        <p>The backend is the server-side of development focused on how the site works. It's the engine that powers the application.</p>
+                        <ul class="feature-list">
+                            <li>Server management</li>
+                            <li>Database operations</li>
+                            <li>Application logic</li>
+                            <li>API development</li>
+                            <li>Authentication and authorization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies Section -->
+    <section id="technologies" class="py-5 bg-dark-light">
+        <div class="container">
+            <h2 class="section-title">Full Stack Technologies</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fab fa-html5"></i>
+                        </div>
+                        <h3 class="h4">Frontend Technologies</h3>
+                        <p>Technologies that run in the browser and create the user interface.</p>
+                        <ul class="feature-list mt-3">
+                            <li>HTML5, CSS3, JavaScript</li>
+                            <li>React, Angular, Vue.js</li>
+                            <li>Bootstrap, Tailwind CSS</li>
+                            <li>Webpack, Babel</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3 class="h4">Backend Technologies</h3>
+                        <p>Server-side technologies that handle application logic and data management.</p>
+                        <ul class="feature-list mt-3">
+                            <li>Node.js, Python, PHP, Java</li>
+                            <li>Express.js, Django, Laravel</li>
+                            <li>RESTful APIs, GraphQL</li>
+                            <li>Authentication systems</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <h3 class="h4">Database & Deployment</h3>
+                        <p>Technologies for storing data and deploying applications to production.</p>
+                        <ul class="feature-list mt-3">
+                            <li>MySQL, PostgreSQL, MongoDB</li>
+                            <li>Git, GitHub, GitLab</li>
+                            <li>AWS, Heroku, Netlify</li>
+                            <li>Docker, CI/CD pipelines</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Development Process -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">Full Stack Development Process</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h4>Planning & Analysis</h4>
+                            <p>Understanding requirements, defining features, and planning the architecture.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>UI/UX Design</h4>
+                            <p>Creating wireframes, mockups, and prototypes for the user interface.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>Frontend Development</h4>
+                            <p>Implementing the client-side interface using HTML, CSS, and JavaScript frameworks.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>Backend Development</h4>
+                            <p>Building server, application logic, database structure, and APIs.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>Testing</h4>
+                            <p>Testing functionality, performance, security, and user experience.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>Deployment</h4>
+                            <p>Deploying the application to a live server and monitoring performance.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>Maintenance</h4>
+                            <p>Updating, optimizing, and adding new features based on user feedback.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-5 bg-dark-light">
+        <div class="container">
+            <h2 class="section-title">Benefits of Full Stack Development</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card bg-dark border-0 mb-4">
+                        <div class="card-body p-4">
+                            <h4 class="card-title mb-4"><i class="fas fa-money-bill-wave me-2"></i> Cost Effective</h4>
+                            <p class="card-text">Hiring a full stack developer is often more economical than hiring separate frontend and backend developers, especially for startups and small businesses.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card bg-dark border-0 mb-4">
+                        <div class="card-body p-4">
+                            <h4 class="card-title mb-4"><i class="fas fa-bolt me-2"></i> Faster Development</h4>
+                            <p class="card-text">Full stack developers can work on both ends of the spectrum, reducing team communication overhead and accelerating the development process.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card bg-dark border-0 mb-4">
+                        <div class="card-body p-4">
+                            <h4 class="card-title mb-4"><i class="fas fa-sync me-2"></i> Easy Updates & Maintenance</h4>
+                            <p class="card-text">With knowledge of the complete system, full stack developers can easily make changes and troubleshoot issues across the entire application.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card bg-dark border-0 mb-4">
+                        <div class="card-body p-4">
+                            <h4 class="card-title mb-4"><i class="fas fa-tasks me-2"></i> Comprehensive Approach</h4>
+                            <p class="card-text">Full stack developers understand how all parts of the application work together, allowing them to make better architectural decisions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Stack Game Example -->
+    <section id="game-example" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center">Full Stack Game Example</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="tech-card">
+                        <h3 class="mb-4">Number Guessing Game</h3>
+                        <p>This simple game demonstrates full stack development concepts:</p>
+                        <ul class="feature-list">
+                            <li><strong>Frontend:</strong> HTML, CSS, JavaScript for the game interface</li>
+                            <li><strong>Backend:</strong> Node.js/Express server to handle game logic</li>
+                            <li><strong>Database:</strong> Stores high scores (simulated in this example)</li>
+                            <li><strong>API:</strong> Communication between frontend and backend</li>
+                        </ul>
+                        <p>Try to guess the number between 1-100! You'll get feedback if your guess is too high or too low.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="tech-card">
+                        <div id="game-container">
+                            <h4 class="text-center mb-4">Guess the Number</h4>
+                            <div class="mb-3">
+                                <label for="guess-input" class="form-label">Enter your guess (1-100):</label>
+                                <input type="number" class="form-control bg-dark border-dark text-light" id="guess-input" min="1" max="100">
+                            </div>
+                            <button id="guess-btn" class="btn btn-primary w-100 mb-3">Submit Guess</button>
+                            <div id="game-feedback" class="alert alert-dark text-center" role="alert">
+                                Game will start when you make your first guess!
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <div>Attempts: <span id="attempts-count">0</span></div>
+                                <div>Best Score: <span id="best-score">-</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="tech-card">
+                        <h4 class="mb-4">How This Game Works - Full Stack Perspective</h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5>Frontend (Client-side)</h5>
+                                <ul class="feature-list">
+                                    <li>User interface built with HTML/CSS</li>
+                                    <li>JavaScript handles user interactions</li>
+                                    <li>Sends guesses to backend via API calls</li>
+                                    <li>Displays feedback from the server</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>Backend (Server-side)</h5>
+                                <ul class="feature-list">
+                                    <li>Generates random number when game starts</li>
+                                    <li>Validates user guesses</li>
+                                    <li>Calculates if guess is correct, too high, or too low</li>
+                                    <li>Tracks attempts and best scores</li>
+                                    <li>Returns appropriate responses to frontend</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <h5>Sample API Endpoints (simulated in this frontend example)</h5>
+                            <pre class="bg-dark p-3 rounded">
+// Start new game
+POST /api/game/start
+Response: { gameId: "123", message: "Game started" }
+
+// Submit guess
+POST /api/game/guess
+Body: { gameId: "123", guess: 42 }
+Response: { result: "too-high", attempts: 3 }
+
+// Get high scores
+GET /api/scores
+Response: { highScore: 5 }
+                            </pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-5 pb-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-4">Aavishkar</h5>
+                    <p>Full Stack Web Developer creating modern, responsive, and user-friendly web experiences with cutting-edge technologies.</p>
+                    <div class="d-flex mt-4">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5 class="mb-4">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-decoration-none text-light">Home</a></li>
+                        <li class="mb-2"><a href="fullstack.html" class="text-decoration-none text-light">Full Stack</a></li>
+                        <li class="mb-2"><a href="html.html" class="text-decoration-none text-light">HTML</a></li>
+                        <li class="mb-2"><a href="css.html" class="text-decoration-none text-light">CSS</a></li>
+                        <li class="mb-2"><a href="js.html" class="text-decoration-none text-light">JavaScript</a></li>
+                        <li class="mb-2"><a href="bootstrap.html" class="text-decoration-none text-light">Bootstrap</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="mb-4">Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> contact@aavishkar.com</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> +977 9812345678</li>
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> Chitwan, Nepal</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="mb-4">Newsletter</h5>
+                    <p>Subscribe to my newsletter for the latest updates and tips.</p>
+                    <form>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control bg-dark border-dark text-light" placeholder="Your Email" aria-label="Your Email">
+                            <button class="btn btn-primary" type="button">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">© 2025 Aavishkar. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">Designed with by Aavishkar</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="top-move" id="move-top">
+        <a href="#"><i class="fas fa-arrow-up"></i></a>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Scroll functions
+        window.addEventListener('scroll', function() {
+            const moveTop = document.getElementById('move-top');
+            if (window.scrollY > 150) {
+                moveTop.style.display = 'flex';
+            } else {
+                moveTop.style.display = 'none';
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Game variables
+        let targetNumber = 0;
+        let attempts = 0;
+        let bestScore = localStorage.getItem('bestScore') || null;
+        
+        // DOM elements
+        const guessInput = document.getElementById('guess-input');
+        const guessBtn = document.getElementById('guess-btn');
+        const gameFeedback = document.getElementById('game-feedback');
+        const attemptsCount = document.getElementById('attempts-count');
+        const bestScoreElement = document.getElementById('best-score');
+        
+        // Initialize game
+        function initGame() {
+            // In a real full stack app, this would be generated by the backend
+            targetNumber = Math.floor(Math.random() * 100) + 1;
+            attempts = 0;
+            attemptsCount.textContent = attempts;
+            
+            if (bestScore) {
+                bestScoreElement.textContent = bestScore;
+            }
+            
+            gameFeedback.textContent = "I'm thinking of a number between 1-100. Can you guess it?";
+            gameFeedback.className = "alert alert-dark text-center";
+            
+            console.log("Target number (for debugging):", targetNumber);
+        }
+        
+        // Handle guess submission
+        guessBtn.addEventListener('click', function() {
+            const userGuess = parseInt(guessInput.value);
+            
+            if (isNaN(userGuess) || userGuess < 1 || userGuess > 100) {
+                gameFeedback.textContent = "Please enter a valid number between 1 and 100!";
+                gameFeedback.className = "alert alert-warning text-center";
+                return;
+            }
+            
+            attempts++;
+            attemptsCount.textContent = attempts;
+            
+            // In a real full stack app, this would be an API call to the backend
+            if (userGuess === targetNumber) {
+                gameFeedback.textContent = `Congratulations! You guessed the number in ${attempts} attempts!`;
+                gameFeedback.className = "alert alert-success text-center";
+                
+                // Update best score if applicable
+                if (!bestScore || attempts < bestScore) {
+                    bestScore = attempts;
+                    localStorage.setItem('bestScore', bestScore);
+                    bestScoreElement.textContent = bestScore;
+                }
+                
+                // Reset game after a delay
+                setTimeout(initGame, 3000);
+            } else if (userGuess < targetNumber) {
+                gameFeedback.textContent = "Too low! Try a higher number.";
+                gameFeedback.className = "alert alert-info text-center";
+            } else {
+                gameFeedback.textContent = "Too high! Try a lower number.";
+                gameFeedback.className = "alert alert-info text-center";
+            }
+            
+            guessInput.value = "";
+            guessInput.focus();
+        });
+        
+        // Initialize the game when page loads
+        document.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>

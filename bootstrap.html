@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="apple-touch-startup-image" href="https://www.wepora.com/asset/img/wepora-logo.png">
+    <link rel="icon" type="image/x-icon" href="https://www.wepora.com/asset/img/wepora-logo.png">
+    <meta name="description" content="Comprehensive guide to Bootstrap framework - the most popular CSS framework for developing responsive and mobile-first websites."/>
+    <meta name="Keywords" content="bootstrap, css framework, responsive design, mobile-first, web development, frontend, bootstrap components, grid system"/>
+    <meta name="author" content="Aavishkar">
+    <meta name="copyright" content="Copyright © 2025 Aavishkar" />
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <title>Advanced Bootstrap Framework | Aavishkar Portfolio</title>
+    
+    <style>
+      :root {
+        --primary: #6c63ff;
+        --primary-dark: #554fd8;
+        --secondary: #ff6584;
+        --dark: #121212;
+        --dark-light: #1e1e1e;
+        --darker: #0a0a0a;
+        --light: #f8f9fa;
+        --text: #e4e4e4;
+        --text-muted: #a0a0a0;
+      }
+      
+      body {
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--dark);
+        color: var(--text);
+        padding-top: 80px;
+        line-height: 1.7;
+      }
+      
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Roboto Mono', monospace;
+        font-weight: 600;
+      }
+      
+      .navbar {
+        background-color: rgba(10, 10, 10, 0.98) !important;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+        padding: 15px 0;
+        transition: all 0.3s ease;
+        border-bottom: 1px solid rgba(108, 99, 255, 0.1);
+      }
+      
+      .navbar-brand {
+        font-weight: 700;
+        color: var(--primary) !important;
+        display: flex;
+        align-items: center;
+      }
+      
+      .nav-link {
+        color: var(--text) !important;
+        font-weight: 500;
+        margin: 0 10px;
+        transition: all 0.3s ease;
+        position: relative;
+        padding: 0.5rem 0.8rem !important;
+        border-radius: 4px;
+      }
+      
+      .nav-link:hover, .nav-link.active {
+        color: var(--primary) !important;
+        background: rgba(108, 99, 255, 0.1);
+      }
+      
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: var(--primary);
+        transition: width 0.3s ease;
+      }
+      
+      .nav-link:hover::after, .nav-link.active::after {
+        width: 100%;
+      }
+      
+      .btn-primary {
+        background-color: var(--primary);
+        border-color: var(--primary);
+        color: white;
+        transition: all 0.3s ease;
+        padding: 0.6rem 1.5rem;
+        font-weight: 500;
+        border-radius: 6px;
+      }
+      
+      .btn-primary:hover {
+        background-color: var(--primary-dark);
+        border-color: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+      }
+      
+      .btn-outline-primary {
+        color: var(--primary);
+        border-color: var(--primary);
+        border-radius: 6px;
+        padding: 0.6rem 1.5rem;
+        font-weight: 500;
+      }
+      
+      .btn-outline-primary:hover {
+        background-color: var(--primary);
+        color: white;
+      }
+      
+      .hero-section {
+        background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+        border-radius: 15px;
+        padding: 80px 50px;
+        margin: 40px 0;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .hero-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(108, 99, 255, 0.1) 0%, transparent 70%);
+        z-index: 0;
+      }
+      
+      .tech-card {
+        background-color: var(--dark-light);
+        border-radius: 15px;
+        padding: 30px;
+        height: 100%;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .tech-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      
+      .tech-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        border-color: rgba(108, 99, 255, 0.3);
+      }
+      
+      .tech-card:hover::before {
+        opacity: 1;
+      }
+      
+      .tech-icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        color: var(--primary);
+        display: inline-flex;
+        padding: 15px;
+        border-radius: 12px;
+        background: rgba(108, 99, 255, 0.1);
+      }
+      
+      footer {
+        background-color: var(--darker);
+        padding-top: 60px;
+        margin-top: 100px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      
+      .social-icon {
+        font-size: 1.5rem;
+        margin: 0 10px;
+        color: var(--text);
+        transition: all 0.3s ease;
+        display: inline-flex;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.05);
+      }
+      
+      .social-icon:hover {
+        color: var(--primary);
+        transform: translateY(-5px);
+        background: rgba(108, 99, 255, 0.1);
+      }
+      
+      .section-title {
+        position: relative;
+        margin-bottom: 50px;
+        display: inline-block;
+        padding-bottom: 15px;
+      }
+      
+      .section-title::after {
+        content: '';
+        position: absolute;
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        bottom: 0;
+        left: 0;
+        border-radius: 2px;
+      }
+      
+      .top-move {
+        position: fixed;
+        right: 30px;
+        z-index: 100;
+        text-align: center;
+        bottom: 30px;
+        background: var(--primary);
+        padding: 5px;
+        border-radius: 50%;
+        height: 50px;
+        width: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
+        opacity: 0;
+        visibility: hidden;
+      }
+      
+      .top-move.show {
+        opacity: 1;
+        visibility: visible;
+      }
+      
+      .top-move:hover {
+        background: var(--primary-dark);
+        transform: translateY(-5px);
+      }
+      
+      .top-move a {
+        color: white;
+        text-decoration: none;
+      }
+      
+      .highlight {
+        color: var(--primary);
+        position: relative;
+        display: inline-block;
+      }
+      
+      .highlight::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 30%;
+        background: rgba(108, 99, 255, 0.2);
+        z-index: -1;
+        transform: skewX(-15deg);
+      }
+      
+      .feature-list {
+        list-style-type: none;
+        padding: 0;
+      }
+      
+      .feature-list li {
+        margin-bottom: 15px;
+        padding-left: 30px;
+        position: relative;
+      }
+      
+      .feature-list li:before {
+        content: '▹';
+        position: absolute;
+        left: 0;
+        color: var(--primary);
+      }
+      
+      .fs-layer {
+        background-color: var(--dark-light);
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s ease;
+      }
+      
+      .fs-layer:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+      
+      .fs-icon {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+        display: inline-flex;
+        padding: 15px;
+        border-radius: 12px;
+        background: rgba(108, 99, 255, 0.1);
+      }
+      
+      .bootstrap-logo {
+        max-width: 120px;
+        margin-bottom: 20px;
+      }
+      
+      .code-example {
+        background-color: #1a1a1a;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        overflow-x: auto;
+        font-family: 'Roboto Mono', monospace;
+        border-left: 4px solid var(--primary);
+        font-size: 0.9rem;
+        position: relative;
+      }
+      
+      .code-example pre {
+        margin: 0;
+      }
+      
+      .css-property {
+        color: #9cdcfe;
+      }
+      
+      .css-value {
+        color: #ce9178;
+      }
+      
+      .css-selector {
+        color: #d7ba7d;
+      }
+      
+      .css-comment {
+        color: #6a9955;
+      }
+      
+      .css-tag {
+        color: #569cd6;
+      }
+      
+      .css-attribute {
+        color: #9cdcfe;
+      }
+      
+      .version-badge {
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-left: 10px;
+        vertical-align: middle;
+      }
+      
+      .custom-tooltip {
+        --bs-tooltip-bg: var(--primary);
+        --bs-tooltip-color: white;
+      }
+      
+      .component-preview {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        background: var(--dark-light);
+      }
+      
+      .gradient-bg {
+        background: linear-gradient(135deg, rgba(108, 99, 255, 0.05) 0%, rgba(255, 101, 132, 0.05) 100%);
+      }
+      
+      .tab-pane {
+        padding: 25px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-top: none;
+        border-radius: 0 0 8px 8px;
+        background: var(--dark-light);
+      }
+      
+      .nav-tabs .nav-link {
+        border: none;
+        border-radius: 0;
+        background: var(--dark);
+        color: var(--text);
+        padding: 12px 25px;
+        margin: 0;
+      }
+      
+      .nav-tabs .nav-item:first-child .nav-link {
+        border-radius: 8px 0 0 0;
+      }
+      
+      .nav-tabs .nav-item:last-child .nav-link {
+        border-radius: 0 8px 0 0;
+      }
+      
+      .nav-tabs .nav-link.active {
+        background: var(--dark-light);
+        color: var(--primary);
+        border-bottom: 2px solid var(--primary);
+      }
+      
+      .custom-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+      }
+      
+      .custom-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+      
+      .stats-number {
+        font-size: 3rem;
+        font-weight: 700;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1;
+      }
+      
+      .stats-label {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      
+      .timeline {
+        position: relative;
+        padding-left: 3rem;
+        margin-left: 1.5rem;
+      }
+      
+      .timeline::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 2px;
+        background: linear-gradient(to bottom, var(--primary), var(--secondary));
+      }
+      
+      .timeline-item {
+        position: relative;
+        margin-bottom: 2.5rem;
+      }
+      
+      .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -3.2rem;
+        top: 0.5rem;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--primary);
+        border: 3px solid var(--dark-light);
+      }
+      
+      .accordion-button {
+        background: var(--dark-light);
+        color: var(--text);
+        font-weight: 500;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      .accordion-button:not(.collapsed) {
+        background: rgba(108, 99, 255, 0.1);
+        color: var(--primary);
+        box-shadow: none;
+      }
+      
+      .accordion-button:focus {
+        box-shadow: none;
+        border-color: rgba(108, 99, 255, 0.3);
+      }
+      
+      .accordion-body {
+        background: var(--dark);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-top: none;
+      }
+      
+      .custom-toast {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 1050;
+        background: var(--dark-light);
+        border: 1px solid rgba(108, 99, 255, 0.3);
+        color: var(--text);
+        border-radius: 8px;
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        transform: translateY(100px);
+        opacity: 0;
+        transition: all 0.5s ease;
+      }
+      
+      .custom-toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      
+      .custom-toast .toast-icon {
+        font-size: 1.5rem;
+        color: var(--primary);
+        margin-right: 15px;
+      }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/images/logo.png" alt="Aavishkar Logo" width="50" height="50" class="d-inline-block align-top rounded-circle me-2">
+                ePortfolio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="fullstack.html">Full Stack</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="html.html">HTML</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="css.html">CSS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="js.html">JavaScript</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="bootstrap.html">Bootstrap</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container position-relative">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Advanced <span class="highlight">Bootstrap 5</span> Framework <span class="version-badge">v5.3.0</span></h1>
+                    <p class="lead mb-4">Bootstrap is the world's most popular framework for building responsive, mobile-first websites and applications. It features Sass variables and mixins, responsive grid system, extensive prebuilt components, and powerful JavaScript plugins.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="#features" class="btn btn-primary btn-lg">Explore Features</a>
+                        <a href="#components" class="btn btn-outline-primary btn-lg">View Components</a>
+                        <a href="#examples" class="btn btn-outline-primary btn-lg">See Examples</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block text-center">
+                    <img src="https://images.unsplash.com/photo-1565106430482-8f6e74349ca1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Bootstrap Development" class="img-fluid rounded-3 shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-md-3 col-6">
+                    <div class="p-4 tech-card">
+                        <div class="stats-number">23.7%</div>
+                        <div class="stats-label">Of All Websites</div>
+                        <p class="small mt-2 mb-0">Use Bootstrap according to W3Techs</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="p-4 tech-card">
+                        <div class="stats-number">190k+</div>
+                        <div class="stats-label">GitHub Stars</div>
+                        <p class="small mt-2 mb-0">One of the most starred projects on GitHub</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="p-4 tech-card">
+                        <div class="stats-number">20+</div>
+                        <div class="stats-label">Components</div>
+                        <p class="small mt-2 mb-0">Prebuilt components ready to use</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="p-4 tech-card">
+                        <div class="stats-number">1.44M</div>
+                        <div class="stats-label">Weekly Downloads</div>
+                        <p class="small mt-2 mb-0">On npm alone</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap Features Section -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Advanced Bootstrap Features</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="fs-layer">
+                        <div class="fs-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Mobile-First Responsive Design</h3>
+                        <p>Bootstrap's responsive grid system adapts to phones, tablets, and desktops with a twelve-column system, five responsive tiers, Sass variables and mixins, and dozens of predefined classes.</p>
+                        
+                        <h5 class="mt-4">Grid Breakpoints</h5>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Breakpoint</th>
+                                        <th>Class Infix</th>
+                                        <th>Dimensions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>X-Small</td>
+                                        <td><em>None</em></td>
+                                        <td>&lt;576px</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Small</td>
+                                        <td>sm</td>
+                                        <td>≥576px</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Medium</td>
+                                        <td>md</td>
+                                        <td>≥768px</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Large</td>
+                                        <td>lg</td>
+                                        <td>≥992px</td>
+                                    </tr>
+                                    <tr>
+                                        <td>X-Large</td>
+                                        <td>xl</td>
+                                        <td>≥1200px</td>
+                                    </tr>
+                                    <tr>
+                                        <td>XX-Large</td>
+                                        <td>xxl</td>
+                                        <td>≥1400px</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="code-example mt-4">
+                            <span class="css-comment">&lt;!-- Grid System Example --&gt;</span><br>
+                            &lt;div <span class="css-selector">class</span>=<span class="css-value">"container"</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"row"</span>&gt;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"col-sm-12 col-md-8 col-lg-6"</span>&gt;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="css-comment">&lt;!-- Content --&gt;</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"col-sm-12 col-md-4 col-lg-6"</span>&gt;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="css-comment">&lt;!-- Content --&gt;</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;<br>
+                            &nbsp;&nbsp;&lt;/div&gt;<br>
+                            &lt;/div&gt;
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="fs-layer">
+                        <div class="fs-icon">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <h3>Extensive Component Library</h3>
+                        <p>Bootstrap comes with an extensive components library that allows developers to quickly build modern web interfaces without writing everything from scratch.</p>
+                        
+                        <h5 class="mt-4">Key Components</h5>
+                        <ul class="feature-list">
+                            <li>Alerts - Contextual feedback messages</li>
+                            <li>Badges - Small count and labeling component</li>
+                            <li>Breadcrumbs - Indicate the current page's location</li>
+                            <li>Buttons - Custom button styles and states</li>
+                            <li>Cards - Flexible content containers</li>
+                            <li>Carousel - Slideshow component for cycling elements</li>
+                            <li>Dropdowns - Toggleable, contextual menu</li>
+                            <li>Forms - Form controls and layout options</li>
+                            <li>Modal - Flexible dialog prompts</li>
+                            <li>Navbar - Responsive navigation header</li>
+                            <li>Pagination - Navigation for paged content</li>
+                            <li>Tooltips - Custom tooltips for any element</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap Components Section -->
+    <section id="components" class="py-5 gradient-bg">
+        <div class="container">
+            <h2 class="section-title">Advanced Bootstrap Components</h2>
+            
+            <ul class="nav nav-tabs mb-4" id="componentsTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="grid-tab" data-bs-toggle="tab" data-bs-target="#grid" type="button" role="tab" aria-controls="grid" aria-selected="true">Grid System</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="forms-tab" data-bs-toggle="tab" data-bs-target="#forms" type="button" role="tab" aria-controls="forms" aria-selected="false">Forms</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="navigation-tab" data-bs-toggle="tab" data-bs-target="#navigation" type="button" role="tab" aria-controls="navigation" aria-selected="false">Navigation</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="javascript-tab" data-bs-toggle="tab" data-bs-target="#javascript" type="button" role="tab" aria-controls="javascript" aria-selected="false">JavaScript</button>
+                </li>
+            </ul>
+            
+            <div class="tab-content" id="componentsTabContent">
+                <div class="tab-pane fade show active" id="grid" role="tabpanel" aria-labelledby="grid-tab">
+                    <h3>Advanced Grid System</h3>
+                    <p>Bootstrap's grid system uses a series of containers, rows, and columns to layout and align content. It's built with flexbox and is fully responsive.</p>
+                    
+                    <h5 class="mt-4">Equal Width Columns</h5>
+                    <div class="component-preview">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col bg-primary p-3 m-2 rounded">
+                                    Column
+                                </div>
+                                <div class="col bg-primary p-3 m-2 rounded">
+                                    Column
+                                </div>
+                                <div class="col bg-primary p-3 m-2 rounded">
+                                    Column
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="code-example">
+                        <span class="css-comment">&lt;!-- Equal width columns --&gt;</span><br>
+                        &lt;div <span class="css-selector">class</span>=<span class="css-value">"container"</span>&gt;<br>
+                        &nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"row"</span>&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"col"</span>&gt;Column&lt;/div&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"col"</span>&gt;Column&lt;/div&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"col"</span>&gt;Column&lt;/div&gt;<br>
+                        &nbsp;&nbsp;&lt;/div&gt;<br>
+                        &lt;/div&gt;
+                    </div>
+                    
+                    <h5 class="mt-4">Responsive Columns</h5>
+                    <div class="component-preview">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-sm-12 col-md-6 col-lg-4 bg-primary p-3 m-2 rounded">
+                                    col-sm-12 col-md-6 col-lg-4
+                                </div>
+                                <div class="col-sm-12 col-md-6 col-lg-4 bg-primary p-3 m-2 rounded">
+                                    col-sm-12 col-md-6 col-lg-4
+                                </div>
+                                <div class="col-sm-12 col-md-12 col-lg-4 bg-primary p-3 m-2 rounded">
+                                    col-sm-12 col-md-12 col-lg-4
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="code-example">
+                        <span class="css-comment">&lt;!-- Responsive columns --&gt;</span><br>
+                        &lt;div <span class="css-selector">class</span>=<span class="css-value">"container"</span>&gt;<br>
+                        &nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"row"</span>&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"col-sm-12 col-md-6 col-lg-4"</span>&gt;Column&lt;/div&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"col-sm-12 col-md-6 col-lg-4"</span>&gt;Column&lt;/div&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"col-sm-12 col-md-12 col-lg-4"</span>&gt;Column&lt;/div&gt;<br>
+                        &nbsp;&nbsp;&lt;/div&gt;<br>
+                        &lt;/div&gt;
+                    </div>
+                </div>
+                
+                <div class="tab-pane fade" id="forms" role="tabpanel" aria-labelledby="forms-tab">
+                    <h3>Advanced Form Controls</h3>
+                    <p>Bootstrap's form controls expand on our Rebooted form styles with classes. Use these classes to opt into their customized displays for a more consistent rendering across browsers and devices.</p>
+                    
+                    <h5 class="mt-4">Form Example</h5>
+                    <div class="component-preview">
+                        <form>
+                            <div class="mb-3">
+                                <label for="exampleInputEmail1" class="form-label">Email address</label>
+                                <input type="email" class="form-control bg-dark text-light border-dark" id="exampleInputEmail1" aria-describedby="emailHelp">
+                                <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="exampleInputPassword1" class="form-label">Password</label>
+                                <input type="password" class="form-control bg-dark text-light border-dark" id="exampleInputPassword1">
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                                <label class="form-check-label" for="exampleCheck1">Check me out</label>
+                            </div>
+                            <div class="mb-3">
+                                <label for="formFile" class="form-label">Default file input example</label>
+                                <input class="form-control bg-dark text-light border-dark" type="file" id="formFile">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </form>
+                    </div>
+                    
+                    <div class="code-example">
+                        <span class="css-comment">&lt;!-- Form Example --&gt;</span><br>
+                        &lt;form&gt;<br>
+                        &nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"mb-3"</span>&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;label <span class="css-selector">for</span>=<span class="css-value">"exampleInputEmail1"</span> <span class="css-selector">class</span>=<span class="css-value">"form-label"</span>&gt;Email address&lt;/label&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;input <span class="css-selector">type</span>=<span class="css-value">"email"</span> <span class="css-selector">class</span>=<span class="css-value">"form-control"</span> <span class="css-selector">id</span>=<span class="css-value">"exampleInputEmail1"</span>&gt;<br>
+                        &nbsp;&nbsp;&lt;/div&gt;<br>
+                        &nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"mb-3"</span>&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;label <span class="css-selector">for</span>=<span class="css-value">"exampleInputPassword1"</span> <span class="css-selector">class</span>=<span class="css-value">"form-label"</span>&gt;Password&lt;/label&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;input <span class="css-selector">type</span>=<span class="css-value">"password"</span> <span class="css-selector">class</span>=<span class="css-value">"form-control"</span> <span class="css-selector">id</span>=<span class="css-value">"exampleInputPassword1"</span>&gt;<br>
+                        &nbsp;&nbsp;&lt;/div&gt;<br>
+                        &nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"mb-3 form-check"</span>&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;input <span class="css-selector">type</span>=<span class="css-value">"checkbox"</span> <span class="css-selector">class</span>=<span class="css-value">"form-check-input"</span> <span class="css-selector">id</span>=<span class="css-value">"exampleCheck1"</span>&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;label <span class="css-selector">class</span>=<span class="css-value">"form-check-label"</span> <span class="css-selector">for</span>=<span class="css-value">"exampleCheck1"</span>&gt;Check me out&lt;/label&gt;<br>
+                        &nbsp;&nbsp;&lt;/div&gt;<br>
+                        &nbsp;&nbsp;&lt;button <span class="css-selector">type</span>=<span class="css-value">"submit"</span> <span class="css-selector">class</span>=<span class="css-value">"btn btn-primary"</span>&gt;Submit&lt;/button&gt;<br>
+                        &lt;/form&gt;
+                    </div>
+                </div>
+                
+                <div class="tab-pane fade" id="navigation" role="tabpanel" aria-labelledby="navigation-tab">
+                    <h3>Navigation Components</h3>
+                    <p>Bootstrap's navigation components are designed to work well with the overall framework and provide consistent, accessible navigation patterns.</p>
+                    
+                    <h5 class="mt-4">Navbar Example</h5>
+                    <div class="component-preview">
+                        <nav class="navbar navbar-expand-lg navbar-dark bg-dark rounded">
+                            <div class="container-fluid">
+                                <a class="navbar-brand" href="#">Navbar</a>
+                                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarExample" aria-controls="navbarExample" aria-expanded="false" aria-label="Toggle navigation">
+                                    <span class="navbar-toggler-icon"></span>
+                                </button>
+                                <div class="collapse navbar-collapse" id="navbarExample">
+                                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                                        <li class="nav-item">
+                                            <a class="nav-link active" aria-current="page" href="#">Home</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="#">Link</a>
+                                        </li>
+                                        <li class="nav-item dropdown">
+                                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                Dropdown
+                                            </a>
+                                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                                <li><a class="dropdown-item" href="#">Action</a></li>
+                                                <li><a class="dropdown-item" href="#">Another action</a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
+                                        </li>
+                                    </ul>
+                                    <form class="d-flex">
+                                        <input class="form-control me-2 bg-dark text-light border-dark" type="search" placeholder="Search" aria-label="Search">
+                                        <button class="btn btn-outline-success" type="submit">Search</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </nav>
+                    </div>
+                    
+                    <div class="code-example">
+                        <span class="css-comment">&lt;!-- Navbar Example --&gt;</span><br>
+                        &lt;nav <span class="css-selector">class</span>=<span class="css-value">"navbar navbar-expand-lg navbar-dark bg-dark"</span>&gt;<br>
+                        &nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"container-fluid"</span>&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;а <span class="css-selector">class</span>=<span class="css-value">"navbar-brand"</span> <span class="css-selector">href</span>=<span class="css-value">"#"</span>&gt;Navbar&lt;/a&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;button <span class="css-selector">class</span>=<span class="css-value">"navbar-toggler"</span> <span class="css-selector">type</span>=<span class="css-value">"button"</span> data-bs-toggle="collapse" data-bs-target="#navbarNav"&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;span <span class="css-selector">class</span>=<span class="css-value">"navbar-toggler-icon"</span>&gt;&lt;/span&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;/button&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"collapse navbar-collapse"</span> <span class="css-selector">id</span>=<span class="css-value">"navbarNav"</span>&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;ul <span class="css-selector">class</span>=<span class="css-value">"navbar-nav"</span>&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;li <span class="css-selector">class</span>=<span class="css-value">"nav-item"</span>&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a <span class="css-selector">class</span>=<span class="css-value">"nav-link active"</span> <span class="css-selector">href</span>=<span class="css-value">"#"</span>&gt;Home&lt;/a&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/li&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="css-comment">&lt;!-- More nav items --&gt;</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/ul&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;<br>
+                        &nbsp;&nbsp;&lt;/div&gt;<br>
+                        &lt;/nav&gt;
+                    </div>
+                </div>
+                
+                <div class="tab-pane fade" id="javascript" role="tabpanel" aria-labelledby="javascript-tab">
+                    <h3>JavaScript Components</h3>
+                    <p>Bootstrap includes several JavaScript components that bring interactivity to your website. They're built on top of jQuery in v4 but are now vanilla JS in Bootstrap 5.</p>
+                    
+                    <h5 class="mt-4">Modal Example</h5>
+                    <div class="component-preview text-center">
+                        <!-- Button trigger modal -->
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                            Launch Demo Modal
+                        </button>
+                    </div>
+                    
+                    <div class="code-example">
+                        <span class="css-comment">&lt;!-- Button trigger modal --&gt;</span><br>
+                        &lt;button <span class="css-selector">type</span>=<span class="css-value">"button"</span> <span class="css-selector">class</span>=<span class="css-value">"btn btn-primary"</span> data-bs-toggle="modal" data-bs-target="#exampleModal"&gt;<br>
+                        &nbsp;&nbsp;Launch Demo Modal<br>
+                        &lt;/button&gt;<br>
+                        <br>
+                        <span class="css-comment">&lt;!-- Modal --&gt;</span><br>
+                        &lt;div <span class="css-selector">class</span>=<span class="css-value">"modal fade"</span> <span class="css-selector">id</span>=<span class="css-value">"exampleModal"</span> tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"&gt;<br>
+                        &nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"modal-dialog"</span>&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"modal-content"</span>&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"modal-header"</span>&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h5 <span class="css-selector">class</span>=<span class="css-value">"modal-title"</span> <span class="css-selector">id</span>=<span class="css-value">"exampleModalLabel"</span>&gt;Modal title&lt;/h5&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;button <span class="css-selector">type</span>=<span class="css-value">"button"</span> <span class="css-selector">class</span>=<span class="css-value">"btn-close"</span> data-bs-dismiss="modal" aria-label="Close"&gt;&lt;/button&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"modal-body"</span>&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"modal-footer"</span>&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;button <span class="css-selector">type</span>=<span class="css-value">"button"</span> <span class="css-selector">class</span>=<span class="css-value">"btn btn-secondary"</span> data-bs-dismiss="modal"&gt;Close&lt;/button&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;button <span class="css-selector">type</span>=<span class="css-value">"button"</span> <span class="css-selector">class</span>=<span class="css-value">"btn btn-primary"</span>&gt;Save changes&lt;/button&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;<br>
+                        &nbsp;&nbsp;&lt;/div&gt;<br>
+                        &lt;/div&gt;
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap Examples Section -->
+    <section id="examples" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Bootstrap Program Examples</h2>
+            <p class="lead mb-5">Explore these practical Bootstrap examples to see how components work in real-world scenarios.</p>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="tech-card">
+                        <h3>Card with Image</h3>
+                        <div class="component-preview">
+                            <div class="card bg-dark text-light">
+                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Card image">
+                                <div class="card-body">
+                                    <h5 class="card-title">Bootstrap Card</h5>
+                                    <p class="card-text">This is a sample card with image on top and some content below it.</p>
+                                    <a href="#" class="btn btn-primary">Read More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="code-example mt-3">
+                            <span class="css-comment">&lt;!-- Card with Image --&gt;</span><br>
+                            &lt;div <span class="css-selector">class</span>=<span class="css-value">"card bg-dark text-light"</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;img <span class="css-selector">src</span>=<span class="css-value">"image.jpg"</span> <span class="css-selector">class</span>=<span class="css-value">"card-img-top"</span> <span class="css-selector">alt</span>=<span class="css-value">"..."</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"card-body"</span>&gt;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&lt;h5 <span class="css-selector">class</span>=<span class="css-value">"card-title"</span>&gt;Card title&lt;/h5&gt;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&lt;p <span class="css-selector">class</span>=<span class="css-value">"card-text"</span>&gt;Some quick example text.&lt;/p&gt;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&lt;a <span class="css-selector">href</span>=<span class="css-value">"#"</span> <span class="css-selector">class</span>=<span class="css-value">"btn btn-primary"</span>&gt;Go somewhere&lt;/a&gt;<br>
+                            &nbsp;&nbsp;&lt;/div&gt;<br>
+                            &lt;/div&gt;
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="tech-card">
+                        <h3>Alert Components</h3>
+                        <div class="component-preview">
+                            <div class="alert alert-primary" role="alert">
+                                A simple primary alert—check it out!
+                            </div>
+                            <div class="alert alert-success" role="alert">
+                                A simple success alert—check it out!
+                            </div>
+                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                <strong>Holy guacamole!</strong> You can close this alert.
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                        <div class="code-example mt-3">
+                            <span class="css-comment">&lt;!-- Alert Examples --&gt;</span><br>
+                            &lt;div <span class="css-selector">class</span>=<span class="css-value">"alert alert-primary"</span> <span class="css-selector">role</span>=<span class="css-value">"alert"</span>&gt;<br>
+                            &nbsp;&nbsp;A simple primary alert!<br>
+                            &lt;/div&gt;<br>
+                            <br>
+                            &lt;div <span class="css-selector">class</span>=<span class="css-value">"alert alert-warning alert-dismissible fade show"</span> <span class="css-selector">role</span>=<span class="css-value">"alert"</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;strong&gt;Warning!&lt;/strong&gt; Dismissible alert.<br>
+                            &nbsp;&nbsp;&lt;button <span class="css-selector">type</span>=<span class="css-value">"button"</span> <span class="css-selector">class</span>=<span class="css-value">"btn-close"</span> data-bs-dismiss="alert"&gt;&lt;/button&gt;<br>
+                            &lt;/div&gt;
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="tech-card">
+                        <h3>Button Variants</h3>
+                        <div class="component-preview text-center">
+                            <button type="button" class="btn btn-primary m-1">Primary</button>
+                            <button type="button" class="btn btn-secondary m-1">Secondary</button>
+                            <button type="button" class="btn btn-success m-1">Success</button>
+                            <button type="button" class="btn btn-danger m-1">Danger</button>
+                            <button type="button" class="btn btn-warning m-1">Warning</button>
+                            <button type="button" class="btn btn-info m-1">Info</button>
+                            <button type="button" class="btn btn-light m-1">Light</button>
+                            <button type="button" class="btn btn-dark m-1">Dark</button>
+                            <button type="button" class="btn btn-link m-1">Link</button>
+                        </div>
+                        <div class="code-example mt-3">
+                            <span class="css-comment">&lt;!-- Button Variants --&gt;</span><br>
+                            &lt;button <span class="css-selector">type</span>=<span class="css-value">"button"</span> <span class="css-selector">class</span>=<span class="css-value">"btn btn-primary"</span>&gt;Primary&lt;/button&gt;<br>
+                            &lt;button <span class="css-selector">type</span>=<span class="css-value">"button"</span> <span class="css-selector">class</span>=<span class="css-value">"btn btn-secondary"</span>&gt;Secondary&lt;/button&gt;<br>
+                            &lt;button <span class="css-selector">type</span>=<span class="css-value">"button"</span> <span class="css-selector">class</span>=<span class="css-value">"btn btn-success"</span>&gt;Success&lt;/button&gt;<br>
+                            &lt;button <span class="css-selector">type</span>=<span class="css-value">"button"</span> <span class="css-selector">class</span>=<span class="css-value">"btn btn-danger"</span>&gt;Danger&lt;/button&gt;<br>
+                            &lt;button <span class="css-selector">type</span>=<span class="css-value">"button"</span> <span class="css-selector">class</span>=<span class="css-value">"btn btn-warning"</span>&gt;Warning&lt;/button&gt;<br>
+                            &lt;button <span class="css-selector">type</span>=<span class="css-value">"button"</span> <span class="css-selector">class</span>=<span class="css-value">"btn btn-info"</span>&gt;Info&lt;/button&gt;
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="tech-card">
+                        <h3>Progress Bars</h3>
+                        <div class="component-preview">
+                            <div class="progress mb-3">
+                                <div class="progress-bar" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">25%</div>
+                            </div>
+                            <div class="progress mb-3">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">50%</div>
+                            </div>
+                            <div class="progress mb-3">
+                                <div class="progress-bar bg-info" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">75%</div>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-danger" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">100%</div>
+                            </div>
+                        </div>
+                        <div class="code-example mt-3">
+                            <span class="css-comment">&lt;!-- Progress Bars --&gt;</span><br>
+                            &lt;div <span class="css-selector">class</span>=<span class="css-value">"progress"</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"progress-bar"</span> <span class="css-selector">role</span>=<span class="css-value">"progressbar"</span> style=<span class="css-value">"width: 25%"</span>&gt;25%&lt;/div&gt;<br>
+                            &lt;/div&gt;<br>
+                            <br>
+                            &lt;div <span class="css-selector">class</span>=<span class="css-value">"progress"</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"progress-bar bg-success"</span> <span class="css-selector">role</span>=<span class="css-value">"progressbar"</span> style=<span class="css-value">"width: 50%"</span>&gt;50%&lt;/div&gt;<br>
+                            &lt;/div&gt;<br>
+                            <br>
+                            &lt;div <span class="css-selector">class</span>=<span class="css-value">"progress"</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;div <span class="css-selector">class</span>=<span class="css-value">"progress-bar bg-info"</span> <span class="css-selector">role</span>=<span class="css-value">"progressbar"</span> style=<span class="css-value">"width: 75%"</span>&gt;75%&lt;/div&gt;<br>
+                            &lt;/div&gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap Utilities Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">Bootstrap Utilities</h2>
+            <p class="lead mb-5">Bootstrap includes dozens of utilities—classes with a single purpose to reduce the frequency of highly repetitive declarations.</p>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-arrows-alt"></i>
+                        </div>
+                        <h3 class="h4">Spacing Utilities</h3>
+                        <p>Assign margin or padding to an element with classes like .m-1, .p-3, .mx-auto, etc.</p>
+                        <div class="code-example mt-3">
+                            <span class="css-comment">&lt;!-- Margin top 3 --&gt;</span><br>
+                            &lt;div <span class="css-selector">class</span>=<span class="css-value">"mt-3"</span>&gt;&lt;/div&gt;<br>
+                            <br>
+                            <span class="css-comment">&lt;!-- Padding bottom 2 --&gt;</span><br>
+                            &lt;div <span class="css-selector">class</span>=<span class="css-value">"pb-2"</span>&gt;&lt;/div&gt;<br>
+                            <br>
+                            <span class="css-comment">&lt;!-- Margin left and right auto --&gt;</span><br>
+                            &lt;div <span class="css-selector">class</span>=<span class="css-value">"mx-auto"</span>&gt;&lt;/div&gt;
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="h4">Color Utilities</h3>
+                        <p>Colorize text, backgrounds, borders, and more with color utilities.</p>
+                        <div class="code-example mt-3">
+                            <span class="css-comment">&lt;!-- Text colors --&gt;</span><br>
+                            &lt;p <span class="css-selector">class</span>=<span class="css-value">"text-primary"</span>&gt;Primary text&lt;/p&gt;<br>
+                            &lt;p <span class="css-selector">class</span>=<span class="css-value">"text-success"</span>&gt;Success text&lt;/p&gt;<br>
+                            <br>
+                            <span class="css-comment">&lt;!-- Background colors --&gt;</span><br>
+                            &lt;div <span class="css-selector">class</span>=<span class="css-value">"bg-primary"</span>&gt;&lt;/div&gt;<br>
+                            &lt;div <span class="css-selector">class</span>=<span class="css-value">"bg-warning"</span>&gt;&lt;/div&gt;
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-text-height"></i>
+                        </div>
+                        <h3 class="h4">Text Utilities</h3>
+                        <p>Control text alignment, wrapping, weight, and more with text utilities.</p>
+                        <div class="code-example mt-3">
+                            <span class="css-comment">&lt;!-- Text alignment --&gt;</span><br>
+                            &lt;p <span class="css-selector">class</span>=<span class="css-value">"text-start"</span>&gt;Start aligned text&lt;/p&gt;<br>
+                            &lt;p <span class="css-selector">class</span>=<span class="css-value">"text-center"</span>&gt;Center aligned text&lt;/p&gt;<br>
+                            &lt;p <span class="css-selector">class</span>=<span class="css-value">"text-end"</span>&gt;End aligned text&lt;/p&gt;<br>
+                            <br>
+                            <span class="css-comment">&lt;!-- Text transformation --&gt;</span><br>
+                            &lt;p <span class="css-selector">class</span>=<span class="css-value">"text-lowercase"</span>&gt;LOWERCASED TEXT&lt;/p&gt;<br>
+                            &lt;p <span class="css-selector">class</span>=<span class="css-value">"text-uppercase"</span>&gt;capitalized text&lt;/p&gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap Customization Section -->
+    <section class="py-5 gradient-bg">
+        <div class="container">
+            <h2 class="section-title">Customizing Bootstrap</h2>
+            <p class="lead mb-5">Bootstrap can be customized through Sass variables, custom CSS, or by modifying the source files.</p>
+            
+            <div class="accordion" id="customizationAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            Sass Variables
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#customizationAccordion">
+                        <div class="accordion-body">
+                            <p>Bootstrap's Sass variables allow you to customize the look and feel without touching the core files.</p>
+                            <div class="code-example">
+                                <span class="css-comment">// Variable overrides</span><br>
+                                $primary: #6c63ff;<br>
+                                $secondary: #ff6584;<br>
+                                $success: #198754;<br>
+                                $info: #0dcaf0;<br>
+                                $warning: #ffc107;<br>
+                                $danger: #dc3545;<br>
+                                $light: #f8f9fa;<br>
+                                $dark: #121212;<br>
+                                <br>
+                                <span class="css-comment">// Import Bootstrap</span><br>
+                                @import "bootstrap/scss/bootstrap";
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            CSS Custom Properties
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#customizationAccordion">
+                        <div class="accordion-body">
+                            <p>Bootstrap includes many CSS custom properties (variables) in its compiled CSS for real-time customization.</p>
+                            <div class="code-example">
+                                <span class="css-selector">:root</span> {<br>
+                                &nbsp;&nbsp;<span class="css-property">--bs-primary</span>: <span class="css-value">#6c63ff</span>;<br>
+                                &nbsp;&nbsp;<span class="css-property">--bs-primary-rgb</span>: <span class="css-value">108, 99, 255</span>;<br>
+                                &nbsp;&nbsp;<span class="css-property">--bs-body-bg</span>: <span class="css-value">#121212</span>;<br>
+                                &nbsp;&nbsp;<span class="css-property">--bs-body-color</span>: <span class="css-value">#e4e4e4</span>;<br>
+                                }<br>
+                                <br>
+                                <span class="css-selector">.custom-element</span> {<br>
+                                &nbsp;&nbsp;<span class="css-property">color</span>: <span class="css-value">var(--bs-primary)</span>;<br>
+                                &nbsp;&nbsp;<span class="css-property">background-color</span>: <span class="css-value">var(--bs-body-bg)</span>;<br>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            Creating Custom Components
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#customizationAccordion">
+                        <div class="accordion-body">
+                            <p>Extend Bootstrap by creating your own components using Bootstrap's utilities and components as a foundation.</p>
+                            <div class="code-example">
+                                <span class="css-comment">// Custom card variant</span><br>
+                                <span class="css-selector">.card-custom</span> {<br>
+                                &nbsp;&nbsp;<span class="css-property">border-radius</span>: <span class="css-value">1rem</span>;<br>
+                                &nbsp;&nbsp;<span class="css-property">overflow</span>: <span class="css-value">hidden</span>;<br>
+                                &nbsp;&nbsp;<span class="css-property">box-shadow</span>: <span class="css-value">0 10px 30px rgba(0, 0, 0, 0.1)</span>;<br>
+                                &nbsp;&nbsp;<span class="css-property">transition</span>: <span class="css-value">transform 0.3s ease, box-shadow 0.3s ease</span>;<br>
+                                }<br>
+                                <br>
+                                <span class="css-selector">.card-custom:hover</span> {<br>
+                                &nbsp;&nbsp;<span class="css-property">transform</span>: <span class="css-value">translateY(-5px)</span>;<br>
+                                &nbsp;&nbsp;<span class="css-property">box-shadow</span>: <span class="css-value">0 15px 40px rgba(0, 0, 0, 0.2)</span>;<br>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap Resources Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">Bootstrap Resources</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>Documentation</h3>
+                        <p>Comprehensive official documentation with examples and guides.</p>
+                        <a href="https://getbootstrap.com/docs/" target="_blank" class="btn btn-outline-primary mt-3">View Docs</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-paint-roller"></i>
+                        </div>
+                        <h3>Themes & Templates</h3>
+                        <p>Pre-designed themes and templates to kickstart your projects.</p>
+                        <a href="https://themes.getbootstrap.com/" target="_blank" class="btn btn-outline-primary mt-3">Explore Themes</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-icons"></i>
+                        </div>
+                        <h3>Icons</h3>
+                        <p>Bootstrap Icons - an official icon library designed for Bootstrap.</p>
+                        <a href="https://icons.getbootstrap.com/" target="_blank" class="btn btn-outline-primary mt-3">Browse Icons</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-5 pb-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-4">Aavishkar</h5>
+                    <p>Full Stack Web Developer creating modern, responsive, and user-friendly web experiences with cutting-edge technologies.</p>
+                    <div class="d-flex mt-4">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5 class="mb-4">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-decoration-none text-light">Home</a></li>
+                        <li class="mb-2"><a href="fullstack.html" class="text-decoration-none text-light">Full Stack</a></li>
+                        <li class="mb-2"><a href="html.html" class="text-decoration-none text-light">HTML</a></li>
+                        <li class="mb-2"><a href="css.html" class="text-decoration-none text-light">CSS</a></li>
+                        <li class="mb-2"><a href="js.html" class="text-decoration-none text-light">JavaScript</a></li>
+                        <li class="mb-2"><a href="bootstrap.html" class="text-decoration-none text-light">Bootstrap</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="mb-4">Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> contact@aavishkar.com</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> +977 9812345678</li>
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> Chitwan, Nepal</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="mb-4">Newsletter</h5>
+                    <p>Subscribe to my newsletter for the latest updates and tips.</p>
+                    <form>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control bg-dark border-dark text-light" placeholder="Your Email" aria-label="Your Email">
+                            <button class="btn btn-primary" type="button">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">© 2025 Aavishkar. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">Designed by Aavishkar</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="top-move" id="move-top">
+        <a href="#"><i class="fas fa-arrow-up"></i></a>
+    </div>
+
+    <!-- Custom Toast -->
+    <div class="custom-toast" id="customToast">
+        <div class="toast-icon">
+            <i class="fas fa-info-circle"></i>
+        </div>
+        <div class="toast-content">
+            <strong>Bootstrap Tip:</strong> Use utility classes for rapid prototyping.
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Scroll functions
+        window.addEventListener('scroll', function() {
+            const moveTop = document.getElementById('move-top');
+            if (window.scrollY > 150) {
+                moveTop.classList.add('show');
+            } else {
+                moveTop.classList.remove('show');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Show toast notification after page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                const toast = document.getElementById('customToast');
+                toast.classList.add('show');
+                
+                // Hide toast after 5 seconds
+                setTimeout(function() {
+                    toast.classList.remove('show');
+                }, 5000);
+            }, 2000);
+        });
+
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        });
+
+        // Initialize popovers
+        var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+        var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+            return new bootstrap.Popover(popoverTriggerEl)
+        });
+    </script>
+</body>
+</html>

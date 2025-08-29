@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="apple-touch-startup-image" href="https://www.wepora.com/asset/img/wepora-logo.png">
+    <link rel="icon" type="image/x-icon" href="https://www.wepora.com/asset/img/wepora-logo.png">
+    <meta name="description" content="Learn about JavaScript - the programming language that makes web pages interactive and dynamic."/>
+    <meta name="Keywords" content="JavaScript, JS, ES6, web development, frontend development, programming">
+    <meta name="author" content="Aavishkar">
+    <meta name="copyright" content="Copyright © 2025 Aavishkar" />
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- CodeMirror for syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
+    
+    <title>JavaScript | Aavishkar Portfolio</title>
+    
+    <style>
+      :root {
+        --primary: #6c63ff;
+        --secondary: #ff6584;
+        --dark: #121212;
+        --dark-light: #1e1e1e;
+        --light: #f8f9fa;
+        --text: #e4e4e4;
+      }
+      
+      body {
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--dark);
+        color: var(--text);
+        padding-top: 80px;
+      }
+      
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Roboto Mono', monospace;
+        font-weight: 600;
+      }
+      
+      .navbar {
+        background-color: rgba(18, 18, 18, 0.95) !important;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+        padding: 15px 0;
+        transition: all 0.3s ease;
+      }
+      
+      .navbar-brand {
+        font-weight: 700;
+        color: var(--primary) !important;
+      }
+      
+      .nav-link {
+        color: var(--text) !important;
+        font-weight: 500;
+        margin: 0 10px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+      
+      .nav-link:hover, .nav-link.active {
+        color: var(--primary) !important;
+      }
+      
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: var(--primary);
+        transition: width 0.3s ease;
+      }
+      
+      .nav-link:hover::after, .nav-link.active::after {
+        width: 100%;
+      }
+      
+      .btn-primary {
+        background-color: var(--primary);
+        border-color: var(--primary);
+        color: white;
+        transition: all 0.3s ease;
+      }
+      
+      .btn-primary:hover {
+        background-color: #554fd8;
+        border-color: #554fd8;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+      }
+      
+      .btn-outline-primary {
+        color: var(--primary);
+        border-color: var(--primary);
+      }
+      
+      .btn-outline-primary:hover {
+        background-color: var(--primary);
+        color: white;
+      }
+      
+      .hero-section {
+        background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+        border-radius: 15px;
+        padding: 60px 40px;
+        margin: 40px 0;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+      }
+      
+      .tech-card {
+        background-color: var(--dark-light);
+        border-radius: 15px;
+        padding: 30px;
+        height: 100%;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      .tech-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        border-color: var(--primary);
+      }
+      
+      .tech-icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        color: var(--primary);
+      }
+      
+      footer {
+        background-color: var(--dark-light);
+        padding-top: 60px;
+        margin-top: 100px;
+      }
+      
+      .social-icon {
+        font-size: 1.5rem;
+        margin: 0 10px;
+        color: var(--text);
+        transition: all 0.3s ease;
+      }
+      
+      .social-icon:hover {
+        color: var(--primary);
+        transform: translateY(-5px);
+      }
+      
+      .section-title {
+        position: relative;
+        margin-bottom: 50px;
+        display: inline-block;
+      }
+      
+      .section-title::after {
+        content: '';
+        position: absolute;
+        width: 60px;
+        height: 4px;
+        background: var(--primary);
+        bottom: -15px;
+        left: 0;
+        border-radius: 2px;
+      }
+      
+      .top-move {
+        position: fixed;
+        right: 30px;
+        z-index: 100;
+        text-align: center;
+        bottom: 30px;
+        background: var(--primary);
+        padding: 5px;
+        border-radius: 50%;
+        height: 50px;
+        width: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
+      }
+      
+      .top-move:hover {
+        background: #554fd8;
+        transform: translateY(-5px);
+      }
+      
+      .top-move a {
+        color: white;
+        text-decoration: none;
+      }
+      
+      .highlight {
+        color: var(--primary);
+      }
+      
+      .feature-list {
+        list-style-type: none;
+        padding: 0;
+      }
+      
+      .feature-list li {
+        margin-bottom: 15px;
+        padding-left: 30px;
+        position: relative;
+      }
+      
+      .feature-list li:before {
+        content: '▹';
+        position: absolute;
+        left: 0;
+        color: var(--primary);
+      }
+      
+      .fs-layer {
+        background-color: var(--dark-light);
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      .fs-icon {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+      }
+      
+      .timeline {
+        position: relative;
+        padding-left: 3rem;
+        margin: 2rem 0;
+      }
+      
+      .timeline::before {
+        content: '';
+        position: absolute;
+        left: 7px;
+        top: 0;
+        height: 100%;
+        width: 2px;
+        background: var(--primary);
+      }
+      
+      .timeline-item {
+        position: relative;
+        margin-bottom: 2.5rem;
+      }
+      
+      .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -3rem;
+        top: 5px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--primary);
+      }
+      
+      .code-example {
+        background-color: #2d2d2d;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        overflow-x: auto;
+        font-family: 'Roboto Mono', monospace;
+        border-left: 4px solid var(--primary);
+      }
+      
+      .js-keyword {
+        color: #569cd6;
+      }
+      
+      .js-function {
+        color: #dcdcaa;
+      }
+      
+      .js-string {
+        color: #ce9178;
+      }
+      
+      .js-comment {
+        color: #6a9955;
+      }
+      
+      .js-variable {
+        color: #9cdcfe;
+      }
+      
+      .js-number {
+        color: #b5cea8;
+      }
+      
+      .example-box {
+        background-color: var(--dark-light);
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      .example-output {
+        background-color: #2d2d2d;
+        border-radius: 8px;
+        padding: 15px;
+        margin-top: 15px;
+        font-family: 'Roboto Mono', monospace;
+      }
+      
+      .demo-highlight {
+        color: var(--primary);
+        font-weight: 600;
+      }
+      
+      /* Code Editor Styles */
+      .code-editor-container {
+        background-color: var(--dark-light);
+        border-radius: 15px;
+        padding: 30px;
+        margin: 40px 0;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      .editor-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      
+      .editor-actions {
+        display: flex;
+        gap: 10px;
+      }
+      
+      .CodeMirror {
+        height: 300px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        font-family: 'Roboto Mono', monospace;
+        font-size: 14px;
+      }
+      
+      .output-container {
+        background-color: #2d2d2d;
+        border-radius: 8px;
+        padding: 15px;
+        min-height: 100px;
+        max-height: 200px;
+        overflow-y: auto;
+        font-family: 'Roboto Mono', monospace;
+        white-space: pre-wrap;
+      }
+      
+      .example-select {
+        background-color: var(--dark);
+        color: var(--text);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 5px;
+        padding: 8px 12px;
+        margin-bottom: 15px;
+      }
+      
+      .error {
+        color: #ff6584;
+      }
+      
+      .success {
+        color: #4ec9b0;
+      }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/images/logo.png" alt="Aavishkar Logo" width="50" height="50" class="d-inline-block align-top rounded-circle me-2">
+                ePortfolio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="fullstack.html">Full Stack</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="html.html">HTML</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="css.html">CSS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="js.html">JavaScript</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="bootstrap.html">Bootstrap</a>
+                    </li>
+                </ul>
+               
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">What is <span class="highlight">JavaScript</span>?</h1>
+                    <p class="lead mb-4">JavaScript is a powerful programming language that enables interactive web pages. It is an essential part of web applications and is supported by all modern web browsers without needing plugins.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="#basics" class="btn btn-primary btn-lg">Learn Basics</a>
+                        <a href="#features" class="btn btn-outline-primary btn-lg">View Features</a>
+                        <a href="#code-editor" class="btn btn-outline-primary btn-lg">Try JavaScript</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block text-center">
+                    <img src="https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="JavaScript Development" class="img-fluid rounded-3">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Basics Section -->
+    <section id="basics" class="py-5">
+        <div class="container">
+            <h2 class="section-title">JavaScript Basics</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="fs-layer">
+                        <div class="fs-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>JavaScript Syntax</h3>
+                        <p>JavaScript syntax is the set of rules that define how JavaScript programs are constructed.</p>
+                        <div class="code-example">
+                          <span class="js-comment">// Variable declaration</span><br>
+                          <span class="js-keyword">let</span> <span class="js-variable">message</span> = <span class="js-string">"Hello, World!"</span>;<br>
+                          <span class="js-keyword">const</span> <span class="js-variable">pi</span> = <span class="js-number">3.14159</span>;<br><br>
+                          
+                          <span class="js-comment">// Function definition</span><br>
+                          <span class="js-keyword">function</span> <span class="js-function">greet</span>(<span class="js-variable">name</span>) {<br>
+                          &nbsp;&nbsp;<span class="js-keyword">return</span> <span class="js-string">`Hello, ${name}!`</span>;<br>
+                          }<br><br>
+                          
+                          <span class="js-comment">// Function call</span><br>
+                          <span class="js-variable">console</span>.<span class="js-function">log</span>(<span class="js-function">greet</span>(<span class="js-string">"Developer"</span>));
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="fs-layer">
+                        <div class="fs-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>Adding JavaScript to HTML</h3>
+                        <p>There are several ways to include JavaScript in your HTML documents:</p>
+                        <ul class="feature-list">
+                            <li>Internal JavaScript using the &lt;script&gt; tag</li>
+                            <li>External JavaScript files with the src attribute</li>
+                            <li>Inline JavaScript with event attributes</li>
+                            <li>JavaScript modules for modern applications</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Features Section -->
+    <section id="features" class="py-5 bg-dark-light">
+        <div class="container">
+            <h2 class="section-title">JavaScript Core Features</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <h3 class="h4">Data Types & Variables</h3>
+                        <p>JavaScript supports various data types for working with different kinds of values.</p>
+                        <ul class="feature-list mt-3">
+                            <li>Primitive types (string, number, boolean)</li>
+                            <li>Complex types (object, array, function)</li>
+                            <li>Variable declarations (var, let, const)</li>
+                            <li>Type coercion and conversion</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h3 class="h4">Functions & Scope</h3>
+                        <p>Functions are fundamental building blocks for organizing code in JavaScript.</p>
+                        <ul class="feature-list mt-3">
+                            <li>Function declarations and expressions</li>
+                            <li>Arrow functions (ES6)</li>
+                            <li>Closures and lexical scoping</li>
+                            <li>Higher-order functions</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-sitemap"></i>
+                        </div>
+                        <h3 class="h4">Objects & Arrays</h3>
+                        <p>Objects and arrays are used to store collections of data and more complex entities.</p>
+                        <ul class="feature-list mt-3">
+                            <li>Object creation and manipulation</li>
+                            <li>Array methods (map, filter, reduce)</li>
+                            <li>Destructuring assignment</li>
+                            <li>JSON data format</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-code-branch"></i>
+                        </div>
+                        <h3 class="h4">Control Flow</h3>
+                        <p>Control the flow of execution in your programs with conditional statements and loops.</p>
+                        <ul class="feature-list mt-3">
+                            <li>Conditionals (if/else, switch)</li>
+                            <li>Loops (for, while, do-while)</li>
+                            <li>Error handling (try/catch)</li>
+                            <li>Ternary operator</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3 class="h4">DOM Manipulation</h3>
+                        <p>The Document Object Model (DOM) allows JavaScript to interact with and modify web pages.</p>
+                        <ul class="feature-list mt-3">
+                            <li>Selecting and modifying elements</li>
+                            <li>Event handling and propagation</li>
+                            <li>Creating and removing elements</li>
+                            <li>Working with forms and inputs</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="h4">Modern ES6+ Features</h3>
+                        <p>Modern JavaScript includes powerful features that make coding more efficient.</p>
+                        <ul class="feature-list mt-3">
+                            <li>Classes and modules</li>
+                            <li>Promises and async/await</li>
+                            <li>Template literals</li>
+                            <li>Spread and rest operators</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Example Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">JavaScript in Action</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="example-box">
+                        <h3>JavaScript Code</h3>
+                        <div class="code-example">
+                          <span class="js-comment">// Simple interactive example</span><br>
+                          <span class="js-keyword">const</span> <span class="js-variable">button</span> = <span class="js-variable">document</span>.<span class="js-function">querySelector</span>(<span class="js-string">'#demo-button'</span>);<br>
+                          <span class="js-keyword">const</span> <span class="js-variable">output</span> = <span class="js-variable">document</span>.<span class="js-function">querySelector</span>(<span class="js-string">'#demo-output'</span>);<br><br>
+                          
+                          <span class="js-keyword">let</span> <span class="js-variable">clickCount</span> = <span class="js-number">0</span>;<br><br>
+                          
+                          <span class="js-variable">button</span>.<span class="js-function">addEventListener</span>(<span class="js-string">'click'</span>, () => {<br>
+                          &nbsp;&nbsp;<span class="js-variable">clickCount</span>++;<br>
+                          &nbsp;&nbsp;<span class="js-variable">output</span>.<span class="js-variable">textContent</span> = <span class="js-string">`Button clicked <span class="demo-highlight">${clickCount}</span> times!`</span>;<br>
+                          &nbsp;&nbsp;<br>
+                          &nbsp;&nbsp;<span class="js-comment">// Visual feedback</span><br>
+                          &nbsp;&nbsp;<span class="js-variable">button</span>.<span class="js-variable">style</span>.<span class="js-variable">transform</span> = <span class="js-string">'scale(0.95)'</span>;<br>
+                          &nbsp;&nbsp;<span class="js-variable">setTimeout</span>(() => {<br>
+                          &nbsp;&nbsp;&nbsp;&nbsp;<span class="js-variable">button</span>.<span class="js-variable">style</span>.<span class="js-variable">transform</span> = <span class="js-string">'scale(1)'</span>;<br>
+                          &nbsp;&nbsp;}, <span class="js-number">100</span>);<br>
+                          });
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="example-box">
+                        <h3>Result</h3>
+                        <div class="d-flex flex-column align-items-center justify-content-center h-100">
+                            <button id="demo-button" class="btn btn-primary mb-3" style="padding: 12px 24px; border-radius: 30px;">
+                                Click Me!
+                            </button>
+                            <div id="demo-output" class="example-output">Button not clicked yet.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Coding Environment -->
+    <section id="code-editor" class="py-5 bg-dark-light">
+        <div class="container">
+            <h2 class="section-title">JavaScript Coding Environment</h2>
+            <p class="mb-4">Try writing and executing JavaScript code right in your browser. Select an example or write your own code!</p>
+            
+            <div class="code-editor-container">
+                <div class="editor-header">
+                    <h4>JavaScript Editor</h4>
+                    <div class="editor-actions">
+                        <select id="example-select" class="example-select">
+                            <option value="">Select an example...</option>
+                            <option value="hello">Hello World</option>
+                            <option value="variables">Variables & Data Types</option>
+                            <option value="functions">Functions</option>
+                            <option value="arrays">Arrays & Objects</option>
+                            <option value="dom">DOM Manipulation</option>
+                            <option value="clear">Clear Editor</option>
+                        </select>
+                        <button id="run-code" class="btn btn-primary">
+                            <i class="fas fa-play me-1"></i> Run Code
+                        </button>
+                    </div>
+                </div>
+                
+                <textarea id="code-editor-textarea" style="display: none;">
+// Welcome to the JavaScript editor!
+// Write your code here and click "Run Code" to see the results.
+
+console.log("Hello, JavaScript Developer!");
+
+// Example: Simple calculation
+let a = 5;
+let b = 10;
+console.log(`${a} + ${b} = ${a + b}`);
+
+// The output will appear below the editor
+</textarea>
+                
+                <div id="output-container" class="output-container">
+                  Output will appear here after running your code...
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Frameworks Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">JavaScript Frameworks & Libraries</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fab fa-react"></i>
+                        </div>
+                        <h3>React.js</h3>
+                        <p>A declarative, efficient library for building user interfaces.</p>
+                        <a href="#" class="btn btn-outline-primary mt-3">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fab fa-angular"></i>
+                        </div>
+                        <h3>Angular</h3>
+                        <p>A platform for building single-page client applications.</p>
+                        <a href="#" class="btn btn-outline-primary mt-3">Explore</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fab fa-vuejs"></i>
+                        </div>
+                        <h3>Vue.js</h3>
+                        <p>A versatile framework for building web user interfaces.</p>
+                        <a href="#" class="btn btn-outline-primary mt-3">Discover</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced JavaScript Section -->
+    <section class="py-5 bg-dark-light">
+        <div class="container">
+          <h2 class="section-title">Advanced JavaScript Concepts</h2>
+          <div class="row g-4">
+            <!-- Closures -->
+            <div class="col-md-6 col-lg-4">
+              <div class="tech-card">
+                <div class="tech-icon">
+                  <i class="fas fa-lock"></i>
+                </div>
+                <h3>Closures</h3>
+                <p>Closures allow functions to access variables from an outer function scope, even after that function has returned.</p>
+                <div class="code-example">
+                  <span class="js-comment">// Closure Example</span><br>
+                  <span class="js-keyword">function</span> <span class="js-function">counter</span>() {<br>
+                  &nbsp;&nbsp;<span class="js-keyword">let</span> <span class="js-variable">count</span> = <span class="js-number">0</span>;<br>
+                  &nbsp;&nbsp;<span class="js-keyword">return</span> () => {<br>
+                  &nbsp;&nbsp;&nbsp;&nbsp;<span class="js-keyword">return</span> ++<span class="js-variable">count</span>;<br>
+                  &nbsp;&nbsp;};<br>
+                  }<br>
+                  <span class="js-keyword">const</span> <span class="js-variable">increment</span> = <span class="js-function">counter</span>();<br>
+                  <span class="js-function">console</span>.<span class="js-function">log</span>(<span class="js-function">increment</span>()); <span class="js-comment">// 1</span><br>
+                  <span class="js-function">console</span>.<span class="js-function">log</span>(<span class="js-function">increment</span>()); <span class="js-comment">// 2</span>
+                </div>
+              </div>
+            </div>
+    
+            <!-- Promises / Async -->
+            <div class="col-md-6 col-lg-4">
+              <div class="tech-card">
+                <div class="tech-icon">
+                  <i class="fas fa-sync-alt"></i>
+                </div>
+                <h3>Async & Await</h3>
+                <p>Asynchronous programming makes it easier to work with operations like API calls, file reads, etc.</p>
+                <div class="code-example">
+                  <span class="js-keyword">async function</span> <span class="js-function">getUser</span>() {<br>
+                  &nbsp;&nbsp;<span class="js-keyword">try</span> {<br>
+                  &nbsp;&nbsp;&nbsp;&nbsp;<span class="js-keyword">const</span> <span class="js-variable">res</span> = <span class="js-keyword">await</span> <span class="js-function">fetch</span>(<span class="js-string">'https://api.example.com/user'</span>);<br>
+                  &nbsp;&nbsp;&nbsp;&nbsp;<span class="js-keyword">const</span> <span class="js-variable">data</span> = <span class="js-keyword">await</span> <span class="js-variable">res</span>.<span class="js-function">json</span>();<br>
+                  &nbsp;&nbsp;&nbsp;&nbsp;<span class="js-function">console.log</span>(<span class="js-variable">data</span>);<br>
+                  &nbsp;&nbsp;} <span class="js-keyword">catch</span> (<span class="js-variable">err</span>) {<br>
+                  &nbsp;&nbsp;&nbsp;&nbsp;<span class="js-function">console.error</span>(<span class="js-variable">err</span>);<br>
+                  &nbsp;&nbsp;}<br>
+                  }
+                </div>
+              </div>
+            </div>
+    
+            <!-- Prototypes -->
+            <div class="col-md-6 col-lg-4">
+              <div class="tech-card">
+                <div class="tech-icon">
+                  <i class="fas fa-network-wired"></i>
+                </div>
+                <h3>Prototypes</h3>
+                <p>Every JavaScript object has a prototype from which it can inherit properties and methods.</p>
+                <div class="code-example">
+                  <span class="js-keyword">function</span> <span class="js-function">Person</span>(<span class="js-variable">name</span>) {<br>
+                  &nbsp;&nbsp;<span class="js-keyword">this</span>.<span class="js-variable">name</span> = <span class="js-variable">name</span>;<br>
+                  }<br><br>
+                  <span class="js-function">Person</span>.<span class="js-variable">prototype</span>.<span class="js-function">greet</span> = <span class="js-keyword">function</span>() {<br>
+                  &nbsp;&nbsp;<span class="js-function">console</span>.<span class="js-function">log</span>(<span class="js-string">`Hi, I'm ${this.name}`</span>);<br>
+                  };<br><br>
+                  <span class="js-keyword">const</span> <span class="js-variable">john</span> = <span class="js-keyword">new</span> <span class="js-function">Person</span>(<span class="js-string">'John'</span>);<br>
+                  <span class="js-variable">john</span>.<span class="js-function">greet</span>();
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </section>
+    
+
+    <!-- Footer -->
+    <footer class="pt-5 pb-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-4">Aavishkar</h5>
+                    <p>Full Stack Web Developer creating modern, responsive, and user-friendly web experiences with cutting-edge technologies.</p>
+                    <div class="d-flex mt-4">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5 class="mb-4">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-decoration-none text-light">Home</a></li>
+                        <li class="mb-2"><a href="fullstack.html" class="text-decoration-none text-light">Full Stack</a></li>
+                        <li class="mb-2"><a href="html.html" class="text-decoration-none text-light">HTML</a></li>
+                        <li class="mb-2"><a href="css.html" class="text-decoration-none text-light">CSS</a></li>
+                        <li class="mb-2"><a href="js.html" class="text-decoration-none text-light">JavaScript</a></li>
+                        <li class="mb-2"><a href="bootstrap.html" class="text-decoration-none text-light">Bootstrap</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="mb-4">Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> contact@aavishkar.com</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> +977 9812345678</li>
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> Chitwan, Nepal</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="mb-4">Newsletter</h5>
+                    <p>Subscribe to my newsletter for the latest updates and tips.</p>
+                    <form>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control bg-dark border-dark text-light" placeholder="Your Email" aria-label="Your Email">
+                            <button class="btn btn-primary" type="button">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">© 2025 Aavishkar. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">Designed by Aavishkar</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="top-move" id="move-top">
+        <a href="#"><i class="fas fa-arrow-up"></i></a>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- CodeMirror Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/javascript/javascript.min.js"></script>
+    
+    <script>
+        // Scroll functions
+        window.addEventListener('scroll', function() {
+            const moveTop = document.getElementById('move-top');
+            if (window.scrollY > 150) {
+                moveTop.style.display = 'flex';
+            } else {
+                moveTop.style.display = 'none';
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Demo button functionality
+        const demoButton = document.getElementById('demo-button');
+        const demoOutput = document.getElementById('demo-output');
+        let clickCount = 0;
+
+        if (demoButton && demoOutput) {
+            demoButton.addEventListener('click', () => {
+                clickCount++;
+                demoOutput.innerHTML = `Button clicked <span class="demo-highlight">${clickCount}</span> times!`;
+                
+                // Visual feedback
+                demoButton.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    demoButton.style.transform = 'scale(1)';
+                }, 100);
+            });
+        }
+
+        // Initialize CodeMirror Editor
+        const editorTextarea = document.getElementById('code-editor-textarea');
+        const editor = CodeMirror.fromTextArea(editorTextarea, {
+            mode: "javascript",
+            theme: "dracula",
+            lineNumbers: true,
+            indentUnit: 4,
+            indentWithTabs: true,
+            smartIndent: true,
+            lineWrapping: true,
+            matchBrackets: true,
+            autoCloseBrackets: true,
+            extraKeys: {
+                "Ctrl-Space": "autocomplete",
+                "Ctrl-Enter": runCode,
+                "Cmd-Enter": runCode
+            }
+        });
+
+        // Set editor dimensions
+        editor.setSize("100%", "300px");
+
+        // Code examples
+        const codeExamples = {
+            hello: `// Hello World Example
+console.log("Hello, World!");
+
+// Simple variables
+let name = "JavaScript Learner";
+const age = 25;
+
+console.log(\`My name is \${name} and I'm \${age} years old.\`);`,
+
+            variables: `// Variables and Data Types
+// Primitive types
+let stringVar = "This is a string";
+let numberVar = 42;
+let booleanVar = true;
+let nullVar = null;
+let undefinedVar;
+
+console.log("String:", stringVar);
+console.log("Number:", numberVar);
+console.log("Boolean:", booleanVar);
+console.log("Null:", nullVar);
+console.log("Undefined:", undefinedVar);
+
+// Complex types
+let arrayVar = [1, 2, 3, "four", true];
+let objectVar = {
+    name: "John",
+    age: 30,
+    isStudent: false
+};
+
+console.log("Array:", arrayVar);
+console.log("Object:", objectVar);`,
+
+            functions: `// Functions in JavaScript
+// Function declaration
+function greet(name) {
+    return \`Hello, \${name}!\`;
+}
+
+// Function expression
+const add = function(a, b) {
+    return a + b;
+};
+
+// Arrow function (ES6)
+const multiply = (a, b) => a * b;
+
+// Calling functions
+console.log(greet("Developer"));
+console.log("5 + 3 =", add(5, 3));
+console.log("4 * 6 =", multiply(4, 6));
+
+// Higher-order function
+function operate(a, b, operation) {
+    return operation(a, b);
+}
+
+console.log("10 - 7 =", operate(10, 7, (x, y) => x - y));`,
+
+            arrays: `// Arrays and Objects
+// Array methods
+const numbers = [1, 2, 3, 4, 5];
+
+console.log("Original array:", numbers);
+
+// Map - transform each element
+const squared = numbers.map(n => n * n);
+console.log("Squared:", squared);
+
+// Filter - select elements that meet condition
+const evens = numbers.filter(n => n % 2 === 0);
+console.log("Even numbers:", evens);
+
+// Reduce - combine elements into a single value
+const sum = numbers.reduce((total, n) => total + n, 0);
+console.log("Sum:", sum);
+
+// Object manipulation
+const person = {
+    firstName: "Jane",
+    lastName: "Doe",
+    age: 28,
+    hobbies: ["reading", "coding", "hiking"]
+};
+
+// Object destructuring
+const { firstName, lastName } = person;
+console.log(\`Person: \${firstName} \${lastName}\`);
+
+// Adding new property
+person.country = "Nepal";
+console.log("Updated person:", person);`,
+
+            dom: `// DOM Manipulation Example
+// Creating elements
+const container = document.createElement('div');
+container.style.padding = '20px';
+container.style.backgroundColor = '#2d2d2d';
+container.style.borderRadius = '8px';
+container.style.marginTop = '15px';
+
+// Adding content
+const heading = document.createElement('h4');
+heading.textContent = 'DOM Manipulation Result';
+heading.style.color = '#6c63ff';
+
+const paragraph = document.createElement('p');
+paragraph.textContent = 'This element was created and styled entirely with JavaScript!';
+paragraph.style.color = '#e4e4e4';
+
+// Appending elements
+container.appendChild(heading);
+container.appendChild(paragraph);
+
+// Adding to output
+const outputElement = document.getElementById('output-container');
+outputElement.innerHTML = ''; // Clear previous output
+outputElement.appendChild(container);
+
+console.log("DOM elements created successfully!");`
+        };
+
+        // Example selector
+        const exampleSelect = document.getElementById('example-select');
+        exampleSelect.addEventListener('change', function() {
+            if (this.value === 'clear') {
+                editor.setValue('// Editor cleared\n// Write your JavaScript code here');
+            } else if (this.value && codeExamples[this.value]) {
+                editor.setValue(codeExamples[this.value]);
+            }
+        });
+
+        // Run code button
+        const runButton = document.getElementById('run-code');
+        runButton.addEventListener('click', runCode);
+
+        // Function to execute the code
+        function runCode() {
+            const code = editor.getValue();
+            const outputContainer = document.getElementById('output-container');
+            
+            // Clear previous output
+            outputContainer.innerHTML = '';
+            
+            // Override console.log to capture output
+            const originalConsoleLog = console.log;
+            const logs = [];
+            
+            console.log = function() {
+                logs.push(Array.from(arguments).join(' '));
+                originalConsoleLog.apply(console, arguments);
+            };
+            
+            try {
+                // Execute the code
+                eval(code);
+                
+                // Display the output
+                if (logs.length > 0) {
+                    logs.forEach(log => {
+                        const logElement = document.createElement('div');
+                        logElement.textContent = log;
+                        logElement.classList.add('success');
+                        outputContainer.appendChild(logElement);
+                    });
+                } else {
+                    const noOutput = document.createElement('div');
+                    noOutput.textContent = 'Code executed successfully. No output to console.';
+                    noOutput.classList.add('success');
+                    outputContainer.appendChild(noOutput);
+                }
+            } catch (error) {
+                // Display error message
+                const errorElement = document.createElement('div');
+                errorElement.textContent = `Error: ${error.message}`;
+                errorElement.classList.add('error');
+                outputContainer.appendChild(errorElement);
+            } finally {
+                // Restore original console.log
+                console.log = originalConsoleLog;
+            }
+        }
+    </script>
+</body>
+</html>

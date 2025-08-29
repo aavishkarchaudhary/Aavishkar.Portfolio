@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="apple-touch-startup-image" href="https://www.wepora.com/asset/img/wepora-logo.png">
+  <link rel="icon" type="image/x-icon" href="https://www.wepora.com/asset/img/wepora-logo.png">
+  <meta name="description" content="Aavishkar - Full Stack Web Developer specializing in modern web technologies including HTML, CSS, JavaScript, and Bootstrap."/>
+  <meta name="Keywords" content="web developer, full stack developer, website design, website development, HTML, CSS, JavaScript, Bootstrap, portfolio">
+  <meta name="author" content="Aavishkar">
+  <meta name="copyright" content="Copyright © 2025 Aavishkar" />
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <title>Aavishkar | Full Stack Web Developer</title>
+  
+  <style>
+    :root {
+      --primary: #6c63ff;
+      --secondary: #ff6584;
+      --dark: #121212;
+      --dark-light: #1e1e1e;
+      --light: #f8f9fa;
+      --text: #e4e4e4;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--dark);
+      color: var(--text);
+      padding-top: 80px;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Roboto Mono', monospace;
+      font-weight: 600;
+    }
+    
+    .navbar {
+      background-color: rgba(18, 18, 18, 0.95) !important;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+      padding: 15px 0;
+      transition: all 0.3s ease;
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      color: var(--primary) !important;
+    }
+    
+    .nav-link {
+      color: var(--text) !important;
+      font-weight: 500;
+      margin: 0 10px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary) !important;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--primary);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: white;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      background-color: #554fd8;
+      border-color: #554fd8;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+    }
+    
+    .btn-outline-primary {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    
+    .btn-outline-primary:hover {
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    .hero-section {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+      border-radius: 15px;
+      padding: 60px 40px;
+      margin: 40px 0;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    }
+    
+    .tech-card {
+      background-color: var(--dark-light);
+      border-radius: 15px;
+      padding: 30px;
+      height: 100%;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .tech-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+      border-color: var(--primary);
+    }
+    
+    .tech-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      color: var(--primary);
+    }
+    
+    footer {
+      background-color: var(--dark-light);
+      padding-top: 60px;
+      margin-top: 100px;
+    }
+    
+    .social-icon {
+      font-size: 1.5rem;
+      margin: 0 10px;
+      color: var(--text);
+      transition: all 0.3s ease;
+    }
+    
+    .social-icon:hover {
+      color: var(--primary);
+      transform: translateY(-5px);
+    }
+    
+    .section-title {
+      position: relative;
+      margin-bottom: 50px;
+      display: inline-block;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      width: 60px;
+      height: 4px;
+      background: var(--primary);
+      bottom: -15px;
+      left: 0;
+      border-radius: 2px;
+    }
+    
+    .top-move {
+      position: fixed;
+      right: 30px;
+      z-index: 100;
+      text-align: center;
+      bottom: 30px;
+      background: var(--primary);
+      padding: 5px;
+      border-radius: 50%;
+      height: 50px;
+      width: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
+    }
+    
+    .top-move:hover {
+      background: #554fd8;
+      transform: translateY(-5px);
+    }
+    
+    .top-move a {
+      color: white;
+      text-decoration: none;
+    }
+    
+    .highlight {
+      color: var(--primary);
+    }
+    
+    .feature-list {
+      list-style-type: none;
+      padding: 0;
+    }
+    
+    .feature-list li {
+      margin-bottom: 15px;
+      padding-left: 30px;
+      position: relative;
+    }
+    
+    .feature-list li:before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+    }
+    
+    .navbar-nav .nav-item .nav-link {
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/images/logo.png" alt="Aavishkar Logo" width="50" height="50" class="d-inline-block align-top rounded-circle me-2">
+        ePortfolio
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li>
+          <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+          <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+          <li class="nav-item"><a class="nav-link" href="js.html">JavaScript</a></li>
+          <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="top">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <h1 class="display-4 fw-bold mb-4">Full Stack <span class="highlight">Development</span></h1>
+          <p class="lead mb-4">Master the art of building complete web applications from front-end to back-end. Learn how modern full stack developers create responsive, scalable, and efficient web solutions using the latest technologies.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="fullstack.html" class="btn btn-primary btn-lg">Learn More</a>
+            <a href="#technologies" class="btn btn-outline-primary btn-lg">View Technologies</a>
+          </div>
+        </div>
+        <div class="col-lg-6 d-none d-lg-block text-center">
+          <img src="https://images.unsplash.com/photo-1581276879432-15e50529f34b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+               alt="Full Stack Development" class="img-fluid rounded-3">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technologies Section -->
+  <section id="technologies" class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center">Web Technologies</h2>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="tech-card">
+            <div class="tech-icon"><i class="fab fa-html5"></i></div>
+            <h3 class="h4">HTML5</h3>
+            <p>The backbone of every website. HTML provides the structure and content of web pages using semantic markup and modern APIs.</p>
+            <ul class="feature-list mt-3">
+              <li>Semantic HTML5</li>
+              <li>Accessibility (ARIA)</li>
+              <li>Web Storage API</li>
+            </ul>
+            <a href="html.html" class="btn btn-outline-primary mt-3">Explore HTML</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="tech-card">
+            <div class="tech-icon"><i class="fab fa-css3-alt"></i></div>
+            <h3 class="h4">CSS3</h3>
+            <p>Style and design beautiful websites with CSS. Create responsive layouts, animations, and visually appealing interfaces.</p>
+            <ul class="feature-list mt-3">
+              <li>Flexbox & Grid</li>
+              <li>CSS Animations</li>
+              <li>Preprocessors (SASS)</li>
+            </ul>
+            <a href="css.html" class="btn btn-outline-primary mt-3">Explore CSS</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="tech-card">
+            <div class="tech-icon"><i class="fab fa-js-square"></i></div>
+            <h3 class="h4">JavaScript</h3>
+            <p>Add interactivity and dynamic functionality to your websites. JavaScript powers modern web applications and user experiences.</p>
+            <ul class="feature-list mt-3">
+              <li>ES6+ Features</li>
+              <li>React.js Framework</li>
+              <li>API Integration</li>
+            </ul>
+            <a href="js.html" class="btn btn-outline-primary mt-3">Explore JavaScript</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="tech-card">
+            <div class="tech-icon"><i class="fab fa-bootstrap"></i></div>
+            <h3 class="h4">Bootstrap</h3>
+            <p>Rapidly design and customize responsive mobile-first sites with Bootstrap, the world's most popular front‑end framework.</p>
+            <ul class="feature-list mt-3">
+              <li>Bootstrap 5</li>
+              <li>Custom Components</li>
+              <li>Theme Customization</li>
+            </ul>
+            <a href="bootstrap.html" class="btn btn-outline-primary mt-3">Explore Bootstrap</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="py-5 bg-dark-light">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <h2 class="section-title">About Me</h2>
+          <p>I'm Aavishkar, a passionate Full Stack Web Developer with expertise in both front-end and back-end technologies. I specialize in creating responsive, user-friendly websites and applications with clean code and innovative solutions.</p>
+          <p>My approach combines technical expertise with creative problem‑solving to deliver solutions that not only look great but also perform exceptionally well across all devices and platforms.</p>
+          <a href="#contact" class="btn btn-primary mt-3">Get In Touch</a>
+        </div>
+        <div class="col-lg-6 mt-5 mt-lg-0">
+          <div class="card bg-dark border-0">
+            <div class="card-body p-4">
+              <h4 class="card-title mb-4">My Skills</h4>
+              <div class="row">
+                <div class="col-6">
+                  <ul class="feature-list">
+                    <li>HTML5 & CSS3</li>
+                    <li>JavaScript & ES6+</li>
+                    <li>React.js & Vue.js</li>
+                  </ul>
+                </div>
+                <div class="col-6">
+                  <ul class="feature-list">
+                    <li>Node.js & Express</li>
+                    <li>MongoDB & SQL</li>
+                    <li>RESTful APIs</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center">My Projects</h2>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="tech-card">
+            <h4 class="h5 mb-3">Portfolio Website</h4>
+            <p>A fully responsive and animated portfolio to showcase skills, projects, and contact info using HTML, CSS, JS, and Bootstrap.</p>
+            <a href="#" class="btn btn-outline-primary mt-2">View Project</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="tech-card">
+            <h4 class="h5 mb-3">Task Manager App</h4>
+            <p>A MERN stack‑based task management application with authentication, CRUD, and real‑time updates using WebSockets.</p>
+            <a href="#" class="btn btn-outline-primary mt-2">View Project</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="tech-card">
+            <h4 class="h5 mb-3">Weather Dashboard</h4>
+            <p>JavaScript‑powered weather app using OpenWeatherMap API with live weather data, geolocation, and responsive UI.</p>
+            <a href="#" class="btn btn-outline‑primary mt-2">View Project</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="py-5 bg-dark-light">
+    <div class="container">
+      <h2 class="section-title text-center">What Clients Say</h2>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="tech-card">
+            <p>"Aavishkar delivered a fantastic product. The UI is clean, and the functionality is seamless. Highly recommended!"</p>
+            <strong>- Sarah P., Startup Founder</strong>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="tech-card">
+            <p>"The best developer I’ve worked with. Understands both design and backend requirements perfectly!"</p>
+            <strong>- John M., Product Manager</strong>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="tech-card">
+            <p>"Timely delivery, great communication, and clean code. I will definitely collaborate again."</p>
+            <strong>- Priya S., Freelancer</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center">Contact Me</h2>
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <form class="bg-dark-light p-4 rounded shadow">
+            <div class="mb-3">
+              <label for="name" class="form-label">Your Name</label>
+              <input type="text" class="form-control bg-dark border-dark text-light" id="name" required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Your Email</label>
+              <input type="email" class="form-control bg-dark border-dark text-light" id="email" required>
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <textarea class="form-control bg-dark border-dark text-light" id="message" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary mt-2">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="pt-5 pb-3">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4">
+          <h5 class="mb-4">Aavishkar</h5>
+          <p>Full Stack Web Developer creating modern, responsive, and user‑friendly web experiences with cutting‑edge technologies.</p>
+          <div class="d-flex mt-4">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4 mb-4">
+          <h5 class="mb-4">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="index.html" class="text-decoration-none text-light">Home</a></li>
+            <li class="mb-2"><a href="fullstack.html" class="text-decoration-none text-light">Full Stack</a></li>
+            <li class="mb-2"><a href="html.html" class="text-decoration-none text-light">HTML</a></li>
+            <li class="mb-2"><a href="css.html" class="text-decoration-none text-light">CSS</a></li>
+            <li class="mb-2"><a href="js.html" class="text-decoration-none text-light">JavaScript</a></li>
+            <li class="mb-2"><a href="bootstrap.html" class="text-decoration-none text-light">Bootstrap</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4 mb-4">
+          <h5 class="mb-4">Contact Info</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="fas fa-envelope me-2"></i> contact@aavishkar.com</li>
+            <li class="mb-2"><i class="fas fa-phone me-2"></i> +977 9812345678</li>
+            <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> Chitwan, Nepal</li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4 mb-4">
+          <h5 class="mb-4">Newsletter</h5>
+          <p>Subscribe to my newsletter for the latest updates and tips.</p>
+          <form>
+            <div class="input-group mb-3">
+              <input type="email" class="form-control bg-dark border-dark text-light" placeholder="Your Email" aria-label="Your Email">
+              <button class="btn btn-primary" type="button">Subscribe</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <hr class="my‑4 bg-light">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="mb‑0">© 2025 Aavishkar. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <p class="mb‑0">Designed by Aavishkar</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <div class="top-move" id="move-top">
+    <a href="#"><i class="fas fa-arrow-up"></i></a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    window.addEventListener('scroll', function() {
+      const moveTop = document.getElementById('move-top');
+      moveTop.style.display = window.scrollY > 150 ? 'flex' : 'none';
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#' || !document.querySelector(targetId)) return;
+        window.scrollTo({
+          top: document.querySelector(targetId).offsetTop - 80,
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const homeLink = document.querySelector('a[href="index.html"]');
+      if (homeLink) {
+        homeLink.addEventListener('click', function(e) {
+          if (['/','/index.html'].some(path => window.location.pathname.endsWith(path))) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
